@@ -31,6 +31,24 @@ export const links = [
 
   export const professionalProjectsData = [
     {
+      title: "Nextstep - AI Career Coach",
+      description:
+        "An AI career coaching platform for students, available on the web and as native iOS and Android apps. Built with React, Express, PostgreSQL, and Capacitor, featuring OpenAI-powered job matching, resume scoring, and Stripe subscription billing. Developed the school partner portal with partner-scoped APIs and roster-based paid access, the My Courses feature, AI skill-gap analysis, and admin reporting tools.",
+      tags: ["React", "Vite", "Express", "PostgreSQL", "Drizzle", "Stripe", "Capacitor", "OpenAI"],
+      icons: [
+        "logos:react",
+        "logos:capacitorjs-icon",
+        "logos:nodejs-icon",
+        "logos:postgresql",
+        "selfhst:stripe",
+        "simple-icons:openai",
+      ],
+      imageUrl: '/projects/Nextstep.png',
+      githubLink: "",
+      urlLink: "",
+      imageClasses:"top-[120px] right-4 w-[26rem]"
+    },
+    {
       title: "Rosie Bot",
       description:
         "A Slack-integrated chatbot that streamlines workflows by automating Jira and GitHub tasks using Python, Flask, and Bolt for Slack. Utilizes LLMs via LangGraph to deliver intelligent responses for queries like release status and ticket assignments. Built Flask APIs for Slack integration and ensured smooth communication with external services. Boosted productivity through in-Slack interactions and smart automation.",
