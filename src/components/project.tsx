@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image, { StaticImageData } from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { BiLinkExternal } from "react-icons/bi";
 import { AiFillGithub, AiFillYoutube } from "react-icons/ai";
 import { Icon } from "@iconify/react";
+import { Maximize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ImageLightbox from "./image-lightbox";
 
 type ProjectProps = {
   title: string;
@@ -31,6 +33,7 @@ export default function Project({
   imageClasses
 }: ProjectProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["0 1", "1.33 1"],
@@ -98,15 +101,34 @@ export default function Project({
           </div>
         </div>
 
-        <Image
-          width={1748}
-          height={1337}
-          src={imageUrl}
-          alt="Project I worked on"
-          quality={95}
-          className={cn("absolute hidden lg:block top-[60px] -right-10 w-[28.25rem] rounded-t-lg shadow-2xl scale-[1.0] transition lg:scale-[1.1]", imageClasses)}
-        />
+        <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          aria-label={`Enlarge the ${title} screenshot`}
+          className={cn("absolute hidden lg:block top-[60px] -right-10 w-[28.25rem] cursor-zoom-in transition lg:scale-[1.1] lg:hover:scale-[1.13] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-900 dark:focus-visible:outline-white", imageClasses)}
+        >
+          <Image
+            width={1748}
+            height={1337}
+            src={imageUrl}
+            alt={`${title} screenshot`}
+            quality={95}
+            className="block w-full rounded-t-lg shadow-2xl"
+          />
+          <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-gray-900/80 px-3 py-1 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">
+            <Maximize2 className="h-3.5 w-3.5" /> Click to enlarge
+          </span>
+        </button>
       </section>
+
+      {lightboxOpen && (
+        <ImageLightbox
+          src={imageUrl}
+          alt={`${title} screenshot`}
+          caption={title}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </motion.div>
   );
 }
