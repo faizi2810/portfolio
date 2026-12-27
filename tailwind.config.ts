@@ -68,6 +68,7 @@ export default {
 		'top-[-70px]',
 		'top-[45px]',
 		'top-[92px]',
+		'top-[120px]',
 		'w-[27rem]',
 		'w-[26rem]',
 		'w-[22rem]',
